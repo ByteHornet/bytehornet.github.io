@@ -1,0 +1,7 @@
+# Edit this file, then commit. GitHub rebuilds the site.
+name: "Indranil Sinha"
+draft: false         # true = shows a draft notice and hides the site from search engines
+url: ""              # e.g. https://username.github.io  (no trailing slash)
+email: "sinha.indranil@outlook.com"            # optional; shown on Contact only if filled in
+linkedin: "https://in.linkedin.com/in/isinha"
+location: "Worldwide"

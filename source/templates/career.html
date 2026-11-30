@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_head, section, role %}
+{% block title %}Career & Milestones — {{ site.name }}{% endblock %}
+{% block description %}Employment history from 2012 to 2026: IBM internship, software engineering, London Stock Exchange Group, operations, strategy and fintech architecture.{% endblock %}
+{% block main %}
+{{ page_head("Career", "Developer. Team lead. Vice-president. Fintech architect. One continuous climb.") }}
+<section class="band"><div class="wrap">
+  <h2>Employment history</h2>
+  <ol class="timeline">
+  {% for r in career %}{{ role(r) }}{% endfor %}
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 id="milestones">Milestones</h2>
+  <p>In date order. Career entries and personal market entries are marked separately and are not presented as cause and effect.</p>
+  <ol class="milestones">
+  {% for kind, when, what in [
+    ('market','March 2012','Early Bitcoin purchase.'),
+    ('career','April 2012','SAP ABAP consulting internship, IBM.'),
+    ('career','January 2014','Junior Developer, AppSun.'),
+    ('market','2014','Financial-market journey begins.'),
+    ('career','December 2014','Java Software Engineer, Atla Vision Co.'),
+    ('career','August 2017','Java Team Lead, London Stock Exchange Group.'),
+    ('career','April 2018','Vice President, Operations, Benk.'),
+    ('career','January 2021','VP, Strategy and Operations, Unidef.'),
+    ('career','January 2024','Founding FinTech Architect & Principal, V Digita Pvt. Ltd.'),
+    ('career','November 2026','Role concludes. Starting a new trading company.')] %}
+    <li class="{{ kind }}"><span class="tag">{{ 'Personal · Markets' if kind == 'market' else 'Career' }}</span><span class="dates">{{ when }}</span><p>{{ what }}</p></li>
+  {% endfor %}
+  </ol>
+</div></section>
+{% endblock %}

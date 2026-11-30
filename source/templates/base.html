@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set title = self.title() | trim %}
+{% set desc = self.description() | trim %}
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+{% if site.draft or page == '404' %}<meta name="robots" content="noindex">{% endif %}
+{% if site.url and page != '404' %}<link rel="canonical" href="{{ site.url }}/{{ url_path }}">
+<meta property="og:url" content="{{ site.url }}/{{ url_path }}">{% endif %}
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#101722">
+<link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{ root }}assets/fonts/serif.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="{{ root }}assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+{% if page == 'home' %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Person","name":site.name,"jobTitle":"Trader & Investor","sameAs":[site.linkedin]} | tojson }}</script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% if site.draft %}<p class="draft">Draft for review. Some details await confirmation.</p>{% endif %}
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="{{ root or './' }}">{{ site.name }}</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Primary">
+      <ul>
+      {% for key, label in [('profile','Profile'),('career','Career'),('markets','Markets'),('research','Research'),('news','News'),('technology','Technology'),('contact','Contact')] %}
+        <li><a href="{{ root }}{{ key }}/"{% if page == key %} aria-current="page"{% endif %}>{{ label }}</a></li>
+      {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-name">{{ site.name }}</p>
+    <p>Trader &amp; Investor · Technology &amp; FinTech</p>
+    <p class="fine">A personal website. Nothing here is investment advice or an offer of any financial service.</p>
+    <p><a href="{{ site.linkedin }}" rel="me noopener">LinkedIn</a></p>
+  </div>
+</footer>
+<script src="{{ root }}assets/nav.js" defer></script>
+</body>
+</html>
