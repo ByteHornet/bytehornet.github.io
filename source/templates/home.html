@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "macros.html" import press, section, picture %}
+{% block title %}{{ site.name }} — Trader & Investor | Technology & FinTech{% endblock %}
+{% block description %}{{ site.name }} is an independent trader and investor with a background in software engineering, fintech architecture, strategy and operations.{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-in{% if portrait %} has-photo{% endif %}">
+    {% if portrait %}<figure class="portrait">{{ picture(portrait, root, site.name, "(min-width: 60rem) 32rem, 100vw", false) }}</figure>{% endif %}
+    <div class="hero-text">
+      <p class="hero-role">Trader &amp; Investor</p>
+      <h1>{{ site.name }}</h1>
+      <p class="claim">Early to Bitcoin.<br>In the markets since 2014.</p>
+      <p class="lede">I trade and invest on my own judgment. Behind it: software engineering, a team lead role at London Stock Exchange Group, vice-president roles and fintech architecture. Next, my own trading company.</p>
+      <p class="actions"><a class="btn" href="profile/">Read my story</a> <a class="btn btn-quiet" href="career/">See my career</a></p>
+    </div>
+      </div>
+  <dl class="wrap facts">
+    <div><dt>2012</dt><dd>First Bitcoin purchase</dd></div>
+    <div><dt>2014</dt><dd>In financial markets since</dd></div>
+    <div><dt>LSEG</dt><dd>Java Team Lead, 2017–18</dd></div>
+  </dl>
+</section>
+
+<section class="markets-strip">
+  <div class="wrap">
+    <h2>Where I operate</h2>
+    <ul>{% for m in ["Digital assets","Foreign exchange","Equities","Futures","Options","Derivatives"] %}<li><a href="markets/">{{ m }}</a></li>{% endfor %}</ul>
+  </div>
+</section>
+
+{% call section("The track I’ve built") %}
+<ol class="ledger">
+{% for r in career %}
+  <li><span class="dates">{{ r.start[:4] }}{% if r.end[:4] != r.start[:4] %}–{{ r.end[:4] }}{% endif %}</span><span><strong>{{ r.role }}</strong>{% if r.org %}<span class="org-line">{{ r.org }}{% if r.phase == 'Internship' %} · Internship{% endif %}</span>{% endif %}</span></li>
+{% endfor %}
+</ol>
+<p><a href="career/">Full career record and milestones</a></p>
+{% endcall %}
+
+{% call section("What I bring") %}
+<ul class="rows">
+  <li><a href="markets/"><strong>A market participant’s eye</strong><span>Crypto, forex, equities and derivatives. My capital decisions, my own judgment.</span></a></li>
+  <li><a href="technology/"><strong>An engineer’s understanding</strong><span>I have written the code and led a Java team. I know how systems are built.</span></a></li>
+  <li><a href="career/"><strong>An executive’s perspective</strong><span>Vice-president in operations and strategy, then founding fintech architect.</span></a></li>
+</ul>
+{% endcall %}
+
+{% call section("In the news") %}
+{{ press(news) }}
+{% endcall %}
+
+{% call section("My view") %}
+{% if articles %}
+<ul class="rows">
+{% for a in articles[:3] %}<li><a href="research/{{ a.slug }}/"><strong>{{ a.title }}</strong><span>{{ a.category }} · {{ a.date_text }}</span></a></li>{% endfor %}
+</ul>
+{% else %}
+<p>Market commentary and research under my own name. First note to follow.</p>
+{% endif %}
+<p><a href="research/">Research index</a></p>
+{% endcall %}
+{% endblock %}
