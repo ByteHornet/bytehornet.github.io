@@ -5,15 +5,15 @@
 {% block main %}
 <section class="hero">
   <div class="wrap hero-in{% if portrait %} has-photo{% endif %}">
-    <div>
+    {% if portrait %}<figure class="portrait">{{ picture(portrait, root, site.name, "(min-width: 60rem) 32rem, 100vw", false) }}</figure>{% endif %}
+    <div class="hero-text">
       <p class="hero-role">Trader &amp; Investor</p>
       <h1>{{ site.name }}</h1>
       <p class="claim">Early to Bitcoin.<br>In the markets since 2014.</p>
       <p class="lede">I trade and invest on my own judgment. Behind it: software engineering, a team lead role at London Stock Exchange Group, vice-president roles and fintech architecture. Next, my own trading company.</p>
       <p class="actions"><a class="btn" href="profile/">Read my story</a> <a class="btn btn-quiet" href="career/">See my career</a></p>
     </div>
-        {% if portrait %}<figure class="portrait">{{ picture(portrait, root, site.name, "(min-width: 60rem) 26rem, 100vw", false) }}</figure>{% endif %}
-  </div>
+      </div>
   <dl class="wrap facts">
     <div><dt>2012</dt><dd>First Bitcoin purchase</dd></div>
     <div><dt>2014</dt><dd>In financial markets since</dd></div>
