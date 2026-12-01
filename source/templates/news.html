@@ -1,8 +1,0 @@
-{% extends "base.html" %}
-{% from "macros.html" import page_head, press %}
-{% block title %}In the news — {{ site.name }}{% endblock %}
-{% block description %}NeoBenk press releases from November 2020 quoting {{ site.name }}, published in Business Standard's press release section.{% endblock %}
-{% block main %}
-{{ page_head("In the news", "NeoBenk announcements from November 2020 that quote me as its President.") }}
-<section class="band"><div class="wrap">{{ press(news) }}</div></section>
-{% endblock %}

@@ -1,9 +1,0 @@
-# Newest first. Add responsibilities only when they are real, e.g.
-#   notes: ["First point", "Second point"]
-- {role: "Founding FinTech Architect & Principal", org: "V Digita Pvt. Ltd.", start: "2024-01", end: "2026-11", short: "FinTech Architect & Principal", dates: "January 2024 – November 2026", meta: "Bengaluru, Karnataka, India", phase: "Architecture", skills: ["User-centred design", "SQL"]}
-- {role: "VP, Strategy and Operations", org: "Unidef", start: "2021-01", end: "2023-09", short: "VP, Strategy & Operations", dates: "January 2021 – September 2023", meta: "Full-time · On-site", phase: "Strategy", skills: ["FinTech", "Product road mapping"]}
-- {role: "Vice President, Operations", org: "Benk", start: "2018-04", end: "2020-12", short: "VP, Operations", dates: "April 2018 – December 2020", meta: "Full-time", phase: "Operations", skills: ["FinTech", "User-centred design"]}
-- {role: "Java Team Lead", org: "London Stock Exchange Group", start: "2017-08", end: "2018-03", short: "Java Team Lead, LSEG", dates: "August 2017 – March 2018", meta: "Full-time · Technology role", phase: "Engineering leadership", skills: ["SQL", "REST APIs"]}
-- {role: "Java Software Engineer", org: "Atla Vision Co.", start: "2014-12", end: "2017-07", short: "Java Software Engineer", dates: "December 2014 – July 2017", meta: "Full-time", phase: "Engineering", skills: ["Kibana", "Spring MVC"]}
-- {role: "Junior Developer", org: "AppSun", start: "2014-01", end: "2014-11", short: "Junior Developer", dates: "January 2014 – November 2014", meta: "Middle East · On-site", phase: "Development", skills: ["HTML", "Agile methodologies"], link: "https://www.myappsun.com/"}
-- {role: "SAP ABAP Consultant", org: "IBM", start: "2012-04", end: "2013-09", short: "IBM internship", dates: "April 2012 – September 2013", meta: "Internship · India", phase: "Internship", skills: ["SQL"]}
